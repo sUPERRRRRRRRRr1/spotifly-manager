@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spotify Playlist Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231DB954'/%3E%3C/svg%3E" />
+  </head>
+  <body data-screen="loading">
+    <!-- Loading -->
+    <section id="screen-loading" class="screen">
+      <div class="center">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+      </div>
+    </section>
+
+    <!-- Login -->
+    <section id="screen-login" class="screen">
+      <div class="center">
+        <h1 class="logo">Spotify Playlist Manager</h1>
+        <p class="muted">Browse, dedupe, and re-categorize your Spotify library.</p>
+        <a class="btn primary big" href="/api/login">Connect Spotify</a>
+      </div>
+    </section>
+
+    <!-- Playlist Picker -->
+    <section id="screen-picker" class="screen">
+      <header class="topbar">
+        <div class="brand">Spotify Playlist Manager</div>
+        <div class="topbar-right">
+          <span id="user-name" class="muted"></span>
+          <img id="user-avatar" alt="" />
+          <button id="logout-btn" class="btn ghost">Log out</button>
+        </div>
+      </header>
+      <div class="picker-wrap">
+        <div class="picker-header">
+          <h2>Choose source playlists</h2>
+          <p class="muted">
+            Pick one or more. Liked Songs is included.
+          </p>
+          <div class="picker-actions">
+            <button id="select-all-btn" class="btn ghost small">Select all</button>
+            <button id="select-none-btn" class="btn ghost small">Clear</button>
+            <span id="picker-count" class="muted small"></span>
+            <button id="load-btn" class="btn primary" disabled>Load tracks</button>
+          </div>
+        </div>
+        <div id="playlist-grid" class="playlist-grid"></div>
+      </div>
+    </section>
+
+    <!-- Workspace -->
+    <section id="screen-workspace" class="screen">
+      <header class="topbar">
+        <div class="brand">Spotify Playlist Manager</div>
+        <div class="topbar-right">
+          <button id="back-btn" class="btn ghost small">&larr; Playlists</button>
+          <span id="user-name-2" class="muted"></span>
+          <img id="user-avatar-2" alt="" />
+          <button id="logout-btn-2" class="btn ghost">Log out</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <div class="card">
+            <h3>Categories</h3>
+            <form id="new-cat-form" class="row">
+              <input
+                type="text"
+                id="new-cat-input"
+                placeholder="e.g. Jazz, Japanese, Workout"
+                maxlength="50"
+                required
+              />
+              <button type="submit" class="btn primary small">Add</button>
+            </form>
+            <div id="cat-list" class="cat-list"></div>
+            <p class="muted small" id="cat-help">
+              Pick songs in the table, then click a category to toggle membership.
+              <br />Tip: shift-click to select a range.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Create playlists</h3>
+            <label class="row gap">
+              <input type="checkbox" id="public-toggle" />
+              <span>Make new playlists public</span>
+            </label>
+            <button id="create-playlists-btn" class="btn primary full">
+              Create from categories
+            </button>
+            <div id="create-status" class="status"></div>
+          </div>
+        </aside>
+
+        <main class="main">
+          <div class="dashboard">
+            <div class="stat-card">
+              <div class="stat-label">Total (w/ dupes)</div>
+              <div class="stat-value" id="stat-total">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Unique songs</div>
+              <div class="stat-value" id="stat-unique">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Categorized</div>
+              <div class="stat-value" id="stat-categorized">0 / 0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Duplicates</div>
+              <div class="stat-value" id="stat-dupes">0</div>
+            </div>
+          </div>
+
+          <div class="charts">
+            <div class="chart-card">
+              <h3>Category share</h3>
+              <div id="chart-categories" class="bars"></div>
+            </div>
+            <div class="chart-card">
+              <h3>Top artists</h3>
+              <div id="chart-artists" class="bars"></div>
+            </div>
+            <div class="chart-card">
+              <h3>Top genres</h3>
+              <div id="chart-genres" class="bars"></div>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search title, artist, album..."
+            />
+            <select id="filter-playlist">
+              <option value="">All source playlists</option>
+            </select>
+            <select id="filter-category">
+              <option value="">All categories</option>
+              <option value="__none">Uncategorized only</option>
+            </select>
+            <span id="results-count" class="muted small"></span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="songs">
+              <thead>
+                <tr>
+                  <th class="check-col"><input type="checkbox" id="check-all" /></th>
+                  <th class="art-col"></th>
+                  <th>Title</th>
+                  <th>Artist</th>
+                  <th class="num">Duration</th>
+                  <th>Source</th>
+                  <th>Categories</th>
+                </tr>
+              </thead>
+              <tbody id="songs-body"></tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
